@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100d1c">
+<title>NOVA OS</title>
+<style>
+:root{color-scheme:dark;--bg:#100d1c;--glass:rgba(255,255,255,.105);--line:rgba(255,255,255,.15);--muted:#bcb5d0;--accent:#b69cff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;font-family:Inter,system-ui,-apple-system,sans-serif;color:#fff;background:radial-gradient(ellipse at 50% 5%,#49376f 0%,#211a37 40%,#100d1c 78%);overflow-x:hidden}
+button,input,textarea{font:inherit}
+button{color:inherit;cursor:pointer}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:calc(16px + env(safe-area-inset-top)) 22px 12px;font-size:13px;letter-spacing:.3px}
+.brand{font-weight:800;letter-spacing:2px}.system-status{display:flex;gap:10px;align-items:center;color:#eee;font-size:12px}
+main{max-width:720px;margin:auto;padding:42px 24px 120px}
+.clock{font-size:clamp(58px,14vw,88px);font-weight:250;letter-spacing:-5px;line-height:1}
+.date{color:#d2c9e7;margin-top:10px;font-size:15px}
+.greeting{margin-top:38px;padding:17px 18px;border:1px solid var(--line);border-radius:22px;background:var(--glass);backdrop-filter:blur(18px)}
+.greeting strong{display:block;font-size:14px;margin-bottom:5px}.greeting span{font-size:12px;color:var(--muted)}
+.section-title{font-size:15px;font-weight:650;margin:32px 2px 18px}
+.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 10px}
+.app{border:0;background:transparent;text-align:center;font-size:12px;color:#eee;padding:0;min-width:0}
+.app-icon{width:60px;height:60px;border-radius:20px;display:grid;place-items:center;margin:0 auto 9px;font-size:25px;background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.07));border:1px solid var(--line);box-shadow:0 8px 24px #0002;transition:transform .16s}
+.app:active .app-icon{transform:scale(.92)}
+.dock{position:fixed;z-index:3;bottom:calc(17px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:12px;padding:11px 15px;border:1px solid var(--line);border-radius:25px;background:rgba(27,22,43,.75);backdrop-filter:blur(24px);box-shadow:0 12px 40px #0005}
+.dock button{width:48px;height:48px;border:0;border-radius:16px;background:#ffffff17;font-size:22px}
+.overlay{display:none;position:fixed;inset:0;z-index:5;background:rgba(12,9,20,.97);backdrop-filter:blur(24px);overflow:auto;padding:calc(22px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom))}
+.overlay.show{display:block}
+.back{border:1px solid var(--line);background:var(--glass);padding:10px 15px;border-radius:13px}
+.overlay h1{font-size:30px;margin:42px 0 8px}.sub{color:var(--muted);font-size:13px;margin:0 0 24px}
+.tile{padding:16px;border:1px solid var(--line);background:var(--glass);border-radius:18px;margin:10px 0}
+.tile strong{display:block;font-size:14px;margin-bottom:5px}.tile small{color:var(--muted);line-height:1.5}
+.action{border:1px solid var(--line);background:#ffffff17;border-radius:12px;padding:10px 13px;margin:5px 5px 5px 0}
+.action.active{background:#7256b7}
+input,textarea{width:100%;padding:13px;border-radius:13px;border:1px solid var(--line);background:#ffffff10;color:white;outline:none}
+textarea{min-height:150px;resize:vertical}
+.meter{height:7px;background:#ffffff20;border-radius:10px;overflow:hidden;margin-top:12px}.meter span{display:block;height:100%;width:0;background:var(--accent)}
+.muted{color:var(--muted);font-size:12px}.app-list{display:flex;justify-content:space-between;align-items:center;gap:12px}
+@media(min-width:650px){main{padding-top:55px}.apps{grid-template-columns:repeat(6,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">NOVA ◈</div>
+  <div class="system-status"><span id="network">Checking network…</span><span id="status">Battery unavailable</span></div>
+</header>
+
+<main>
+  <div class="clock" id="clock">--:--</div>
+  <div class="date" id="date">Loading date…</div>
+
+  <section class="greeting">
+    <strong>Welcome to NOVA</strong>
+    <span id="greetingText">A new space for your digital life.</span>
+  </section>
+
+  <h2 class="section-title">Applications</h2>
+  <div class="apps" id="appGrid">
+    <button class="app" data-app="Orbit Browser"><span class="app-icon">◎</span>Orbit</button>
+    <button class="app" data-app="Gallery"><span class="app-icon">▧</span>Gallery</button>
+    <button class="app" data-app="Messages"><span class="app-icon">✉</span>Messages</button>
+    <button class="app" data-app="Music"><span class="app-icon">♫</span>Music</button>
+    <button class="app" data-app="Notes"><span class="app-icon">▤</span>Notes</button>
+    <button class="app" data-app="Files"><span class="app-icon">▱</span>Files</button>
+    <button class="app" data-app="Settings"><span class="app-icon">⚙</span>Settings</button>
+    <button class="app" data-app="About NOVA"><span class="app-icon">✦</span>About</button>
+  </div>
+</main>
+
+<nav class="dock" aria-label="Quick apps">
+  <button data-app="Phone" aria-label="Phone">☎</button>
+  <button data-app="Orbit Browser" aria-label="Orbit Browser">◎</button>
+  <button data-app="Messages" aria-label="Messages">✉</button>
+  <button data-app="Settings" aria-label="Settings">⚙</button>
+</nav>
+
+<section class="overlay" id="panel" aria-live="polite">
+  <button class="back" id="backButton">← Home</button>
+  <h1 id="appTitle">Application</h1>
+  <p class="sub" id="appSubtitle">NOVA application</p>
+  <div id="appContent"></div>
+</section>
+
+<script>
+"use strict";
+
+const NOVA = {name:"NOVA OS",version:"0.3"};
+const $ = id => document.getElementById(id);
+const panel = $("panel");
+let batteryManager = null;
+
+function updateClock(){
+  const now = new Date();
+  $("clock").textContent = now.toLocaleTimeString([],{
+    hour:"2-digit",minute:"2-digit",hour12:false
+  });
+  $("date").textContent = now.toLocaleDateString([],{
+    weekday:"long",month:"long",day:"numeric"
+  });
+  const hour = now.getHours();
+  $("greetingText").textContent =
+    hour < 12 ? "Good morning. Your NOVA workspace is ready." :
+    hour < 18 ? "Good afternoon. Your NOVA workspace is ready." :
+    "Good evening. Your NOVA workspace is ready.";
+}
+updateClock();
+setInterval(updateClock,1000);
+
+async function initializeBattery(){
+  const status = $("status");
+  if(!("getBattery" in navigator)){
+    status.textContent = "Battery · unavailable";
+    return;
+  }
+  try{
+    batteryManager = await navigator.getBattery();
+    const refresh = () => {
+      const percent = Math.round(batteryManager.level * 100);
+      status.textContent = `Battery ${percent}%${batteryManager.charging ? " ⚡" : ""}`;
+      status.title = batteryManager.charging ? "Charging" : "Not charging";
+    };
+    refresh();
+    batteryManager.addEventListener("levelchange",refresh);
+    batteryManager.addEventListener("chargingchange",refresh);
+  }catch{
+    status.textContent = "Battery · unavailable";
+  }
+}
+initializeBattery();
+
+function updateNetwork(){
+  const online = navigator.onLine;
+  const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const type = connection && (connection.type || connection.effectiveType);
+  $("network").textContent = online ? (type ? `Online · ${type}` : "Online") : "Offline";
+  $("network").title = online
+    ? "Internet connectivity detected. Browser may not expose Wi-Fi details."
+    : "No network connection detected.";
+}
+window.addEventListener("online",updateNetwork);
+window.addEventListener("offline",updateNetwork);
+const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+if(connection && connection.addEventListener) connection.addEventListener("change",updateNetwork);
+updateNetwork();
+
+function showApp(name){
+  $("appTitle").textContent = name;
+  $("appSubtitle").textContent = "NOVA OS application";
+  const content = $("appContent");
+  content.innerHTML = "";
+
+  const addTile = (title,desc) => {
+    const div = document.createElement("div");
+    div.className = "tile";
+    const strong = document.createElement("strong");
+    strong.textContent = title;
+    const small = document.createElement("small");
+    small.textContent = desc;
+    div.append(strong,small);
+    content.append(div);
+  };
+
+  if(name === "Settings"){
+    addTile("Device status","Live information available to this browser.");
+    addTile("Battery",batteryManager ? `${Math.round(batteryManager.level*100)}% · ${batteryManager.charging ? "Charging" : "Not charging"}` : "The browser does not expose battery information.");
+    addTile("Network",navigator.onLine ? "Connected to a network. Wi-Fi name is not exposed by standard browser APIs." : "Offline");
+    addTile("Display","NOVA interface uses a responsive dark theme.");
+    const about = document.createElement("button");
+    about.className = "action";
+    about.textContent = "About NOVA";
+    about.onclick = () => showApp("About NOVA");
+    content.append(about);
+  }else if(name === "Notes"){
+    const note = document.createElement("textarea");
+    note.placeholder = "Write a note…";
+    note.value = localStorage.getItem("nova-note") || "";
+    note.addEventListener("input",()=>localStorage.setItem("nova-note",note.value));
+    content.append(note);
+    addTile("Saved locally","Your note is stored in this browser on this device.");
+  }else if(name === "Orbit Browser"){
+    const input = document.createElement("input");
+    input.placeholder = "Enter a website, e.g. example.com";
+    input.type = "text";
+    const go = document.createElement("button");
+    go.className = "action";
+    go.textContent = "Open website";
+    go.onclick = () => {
+      let url = input.value.trim();
+      if(!url) return;
+      if(!/^https?:\/\//i.test(url)) url = "https://" + url;
+      try{
+        const parsed = new URL(url);
+        if(parsed.protocol === "http:" || parsed.protocol === "https:") window.open(parsed.href,"_blank","noopener");
+      }catch{addTile("Invalid address","Enter a valid website address.");}
+    };
+    content.append(input,go);
+    addTile("Browser note","Websites open in a new browser tab. Some sites may block embedding.");
+  }else if(name === "About NOVA"){
+    addTile("NOVA OS 0.3","A browser-based operating system concept.");
+    addTile("Creator","Created with ChatGPT.");
+    addTile("Technology","HTML, CSS and JavaScript.");
+    addTile("Device access","Browser APIs are limited. This is not a native Android operating system.");
+  }else if(name === "Files"){
+    addTile("This device","A simulated file manager. Browser security prevents unrestricted access to your phone storage.");
+    addTile("NOVA","No files have been added to this demo.");
+  }else if(name === "Gallery"){
+    addTile("Gallery","Your NOVA gallery interface is coming soon.");
+  }else if(name === "Messages"){
+    addTile("Messages","Messaging is a visual demo and does not send SMS messages.");
+  }else if(name === "Music"){
+    addTile("Music","Your NOVA music player interface is coming soon.");
+  }else if(name === "Phone"){
+    addTile("Phone","This demo cannot place phone calls.");
+  }else{
+    addTile(name,"Welcome to "+name+". More features are coming.");
+  }
+  panel.classList.add("show");
+}
+
+function closeApp(){panel.classList.remove("show");}
+$("backButton").addEventListener("click",closeApp);
+document.querySelectorAll("[data-app]").forEach(button=>{
+  button.addEventListener("click",()=>showApp(button.dataset.app));
+});
+document.addEventListener("keydown",event=>{
+  if(event.key === "Escape") closeApp();
+});
+console.log(`${NOVA.name} ${NOVA.version} initialized.`);
+</script>
+</body>
+</html>
