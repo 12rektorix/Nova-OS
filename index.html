@@ -1,93 +1,51 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#e9e5f1">
-<title>NOVA OS 1.0</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eeeaff"><title>NOVA OS 1.1</title>
 <style>
-:root{--bg:#e9e5f1;--surface:#f8f5fc;--surface2:#ded8e8;--ink:#211d29;--muted:#625d6b;--accent:#6750a4;--accent2:#d8c9ff;--line:#817b8930;--shadow:0 12px 35px #23193720}
-body.dark{--bg:#14121a;--surface:#211e28;--surface2:#302b38;--ink:#f0ebf7;--muted:#c3bbc9;--accent:#d0bcff;--accent2:#493d60;--line:#938a9b40}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Roboto,"Google Sans",system-ui,sans-serif;transition:.2s}
-button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
-.status{height:38px;padding:10px 23px 0;display:flex;justify-content:space-between;font-size:12px;font-weight:650}
-.home{max-width:760px;margin:auto;padding:15px 22px 120px}
-.top{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 26px}.brand{font-weight:800;letter-spacing:2px}
-.round{width:42px;height:42px;border:0;border-radius:50%;background:var(--surface2);margin-left:7px}
-.clock{font-size:clamp(68px,16vw,100px);font-weight:350;letter-spacing:-5px;line-height:1}.date{color:var(--muted);margin:8px 0 0 4px}
-.weather{display:inline-flex;gap:12px;align-items:center;margin-top:24px;padding:12px 16px;background:var(--surface);border-radius:22px;box-shadow:var(--shadow)}
-.weather b{font-size:14px}.weather small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
-.head{display:flex;justify-content:space-between;align-items:center;margin:25px 2px 14px}.head h2{font-size:17px;margin:0}.link{border:0;background:none;color:var(--accent);font-weight:650}
-.widgets{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.widget{background:var(--surface);border-radius:24px;padding:17px;min-height:105px;box-shadow:var(--shadow)}
-.label{font-size:11px;color:var(--muted);font-weight:650}.value{font-size:25px;font-weight:650;margin-top:9px}.detail{font-size:11px;color:var(--muted);margin-top:4px}
-.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:21px 8px;margin-top:18px}.app{border:0;background:none;padding:0;font-size:12px}
-.ico{width:57px;height:57px;margin:0 auto 8px;border-radius:19px;background:var(--surface);box-shadow:var(--shadow);display:grid;place-items:center;font-size:24px;border:1px solid var(--line)}
-.dock{position:fixed;bottom:calc(13px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92%,410px);display:flex;justify-content:space-around;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);backdrop-filter:blur(20px)}
-.dock button{width:49px;height:49px;border:0;border-radius:17px;background:var(--surface2);font-size:21px}
-.scrim{display:none;position:fixed;inset:0;background:#08061070;backdrop-filter:blur(5px);z-index:4}.scrim.show{display:block}
-.panel{position:fixed;z-index:5;bottom:0;left:0;right:0;max-height:90vh;overflow:auto;background:var(--surface);border-radius:30px 30px 0 0;padding:12px 21px calc(25px + env(safe-area-inset-bottom));transform:translateY(110%);transition:.28s;box-shadow:0 -15px 55px #0002}
-.panel.show{transform:translateY(0)}.handle{height:4px;width:34px;background:var(--muted);opacity:.5;border-radius:5px;margin:0 auto 20px}
-.paneltop{display:flex;justify-content:space-between;align-items:center}.close{border:0;border-radius:50%;width:38px;height:38px;background:var(--surface2);font-size:20px}
-.panel h1{font-size:25px;margin:20px 0 5px}.sub{font-size:13px;color:var(--muted);margin:0 0 18px}
-.tile{padding:15px;background:var(--surface2);border-radius:18px;margin:9px 0}.tile b{display:block;font-size:14px;margin-bottom:5px}.tile small{font-size:12px;color:var(--muted);line-height:1.5}
-.action{border:0;border-radius:30px;padding:11px 16px;background:var(--accent2);margin:5px;font-weight:650}.primary{background:var(--accent);color:white}
-input,textarea{width:100%;padding:14px;border:1px solid var(--muted);border-radius:15px;background:var(--bg);color:var(--ink)}textarea{min-height:140px}
-.row{display:flex;justify-content:space-between;align-items:center;padding:14px 2px;border-bottom:1px solid var(--line);font-size:14px}
-.switch{width:48px;height:28px;border:0;border-radius:20px;background:var(--surface2);padding:3px}.switch:after{content:"";display:block;width:22px;height:22px;background:var(--surface);border-radius:50%;transition:.2s}.switch.on{background:var(--accent)}.switch.on:after{transform:translateX(20px);background:white}
-.quickgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick{background:var(--surface2);border:0;border-radius:18px;padding:17px;text-align:left;font-weight:650}.quick.active{background:var(--accent);color:white}.quick small{display:block;font-size:11px;margin-top:5px;font-weight:400}
-@media(min-width:650px){.home{padding-top:25px}.apps{grid-template-columns:repeat(8,1fr)}.widgets{grid-template-columns:repeat(4,1fr)}.panel{left:50%;right:auto;bottom:20px;width:min(560px,92vw);border-radius:30px;max-height:85vh;transform:translate(-50%,110%)}.panel.show{transform:translate(-50%,0)}}
+:root{--bg:#f4f1fb;--surface:#fff;--surface2:#e9e4f7;--ink:#242033;--muted:#706b80;--accent:#6750a4;--line:#ded8ed;--shadow:0 18px 50px #30234a18}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0%,#e5ddff,transparent 38%),var(--bg);font:15px system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);min-height:100vh}.status{height:34px;padding:7px 22px;display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.shell{max-width:1100px;margin:auto;padding:14px 22px 32px}.top{display:flex;align-items:center;justify-content:space-between;margin:8px 0 24px}.brand{font-size:22px;font-weight:800;letter-spacing:-.7px}.brand span{color:var(--accent)}.pill{background:var(--surface);border:1px solid var(--line);border-radius:30px;padding:9px 14px;color:var(--muted);font-size:12px}.hero{background:linear-gradient(135deg,#e7e0ff,#f8f5ff 65%,#dcecff);border-radius:30px;padding:28px;box-shadow:var(--shadow);display:flex;justify-content:space-between;gap:20px;align-items:center}.eyebrow{color:var(--accent);font-weight:750;font-size:12px;letter-spacing:1px}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.06;margin:10px 0}.hero p{color:#625b76;max-width:480px;line-height:1.5}.orb{width:118px;height:118px;border-radius:40px;background:linear-gradient(145deg,#8067ca,#4e3b91);display:grid;place-items:center;color:white;font-size:50px;box-shadow:0 15px 35px #6750a455;flex-shrink:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.tile{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;min-height:125px;box-shadow:0 5px 20px #30234a08}.tile .ico{font-size:24px}.tile h3{margin:10px 0 4px}.tile p{margin:0;color:var(--muted);font-size:13px}.section{margin:26px 0 12px;font-weight:750}.assistant{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);overflow:hidden}.chathead{padding:17px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.mini-orb{width:42px;height:42px;border-radius:15px;background:#eee9ff;color:var(--accent);display:grid;place-items:center;font-size:21px}.chathead h2{font-size:17px;margin:0}.chathead small{color:var(--muted)}.chat{height:320px;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:12px;background:#fcfbff}.msg{max-width:82%;padding:12px 15px;border-radius:18px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}.bot{background:#eeeafb;align-self:flex-start;border-bottom-left-radius:5px}.user{background:var(--accent);color:white;align-self:flex-end;border-bottom-right-radius:5px}.compose{display:flex;gap:9px;padding:14px;border-top:1px solid var(--line)}input{min-width:0;flex:1;border:1px solid var(--line);border-radius:16px;padding:13px 15px;font:inherit;outline:none;background:#fff}input:focus{border-color:var(--accent)}button{border:0;border-radius:15px;background:var(--accent);color:white;padding:0 19px;font:700 14px system-ui;cursor:pointer}button:disabled{opacity:.5;cursor:wait}.hint{font-size:12px;color:var(--muted);padding:0 17px 15px}.foot{color:var(--muted);font-size:12px;text-align:center;margin:20px 0}.settings{margin-top:18px;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:20px}.settings input{width:100%;margin:8px 0}.settings button{padding:12px 16px}.statusline{font-size:12px;color:var(--muted);margin-top:7px}@media(max-width:650px){.shell{padding:10px 14px 24px}.hero{padding:22px}.orb{width:76px;height:76px;border-radius:27px;font-size:34px}.grid{grid-template-columns:repeat(2,1fr)}.chat{height:360px}.msg{max-width:90%}}@media(max-width:390px){.orb{display:none}.grid{gap:9px}.tile{padding:14px}}
 </style>
 </head>
 <body>
-<header class="status"><span id="miniTime">--:--</span><span><span id="networkStatus">●</span>　◖))　<span id="batteryStatus">--%</span></span></header>
-<main class="home">
- <div class="top"><b class="brand">NOVA ◈</b><div><button class="round" id="shade">☷</button><button class="round" data-app="Settings">⚙</button></div></div>
- <section><div class="clock" id="clock">--:--</div><div class="date" id="date">Loading…</div><div class="weather"><span style="font-size:24px">☀</span><span><b>Welcome to NOVA</b><small>Your digital space is ready</small></span></div></section>
- <div class="head"><h2>At a glance</h2><button class="link" id="refresh">Refresh</button></div>
- <section class="widgets">
-  <div class="widget"><div class="label">BATTERY</div><div class="value" id="batteryWidget">—</div><div class="detail" id="chargingDetail">Checking device…</div></div>
-  <div class="widget"><div class="label">CONNECTION</div><div class="value" id="networkWidget">—</div><div class="detail" id="networkDetail">Checking network…</div></div>
-  <div class="widget"><div class="label">TODAY</div><div class="value" id="dayWidget">—</div><div class="detail">Your local date</div></div>
-  <div class="widget"><div class="label">SYSTEM</div><div class="value">1.0</div><div class="detail">First major release</div></div>
- </section>
- <div class="head"><h2>Apps</h2><button class="link" id="allApps">All apps</button></div>
- <section class="apps">
-  <button class="app" data-app="Orbit Browser"><span class="ico">🌐</span>Browser</button>
-  <button class="app" data-app="Gallery"><span class="ico">🌄</span>Gallery</button>
-  <button class="app" data-app="Messages"><span class="ico">💬</span>Messages</button>
-  <button class="app" data-app="Music"><span class="ico">♫</span>Music</button>
-  <button class="app" data-app="Notes"><span class="ico">📝</span>Notes</button>
-  <button class="app" data-app="Files"><span class="ico">📁</span>Files</button>
-  <button class="app" data-app="Settings"><span class="ico">⚙</span>Settings</button>
-  <button class="app" data-app="About NOVA"><span class="ico">✦</span>About</button>
- </section>
+<div class="status"><span id="clock">--:--</span><span id="device">Checking device…</span></div>
+<main class="shell">
+<header class="top"><div class="brand">NOVA <span>OS</span></div><div class="pill">VERSION 1.1 · AI EDITION</div></header>
+<section class="hero"><div><div class="eyebrow">YOUR SPACE, YOUR FLOW</div><h1>Welcome to<br>NOVA OS.</h1><p>A clean, Pixel-inspired browser operating-system concept, now with NOVA Intelligence built in.</p></div><div class="orb">✦</div></section>
+<div class="section">Your dashboard</div>
+<section class="grid">
+<div class="tile"><div class="ico">◷</div><h3 id="date">Today</h3><p>Live date and time</p></div>
+<div class="tile"><div class="ico">▰</div><h3 id="battery">Battery —</h3><p>Browser-reported battery status</p></div>
+<div class="tile"><div class="ico">◉</div><h3 id="network">Network</h3><p>Connection status</p></div>
+<div class="tile"><div class="ico">▣</div><h3>Workspace</h3><p>Apps and tools in one place</p></div>
+<div class="tile"><div class="ico">◈</div><h3>Personalize</h3><p>More NOVA features coming</p></div>
+<div class="tile"><div class="ico">✦</div><h3>Intelligence</h3><p>Ask NOVA anything</p></div>
+</section>
+<section class="assistant" id="intelligence">
+<div class="chathead"><div class="mini-orb">✦</div><div><h2>NOVA Intelligence</h2><small>Powered by OpenAI · Connect backend to activate</small></div></div>
+<div class="chat" id="chat" aria-live="polite"><div class="msg bot">Hey! I'm NOVA Intelligence. Once the secure backend is connected, I can answer questions and help you explore NOVA OS.</div></div>
+<form class="compose" id="form"><input id="prompt" autocomplete="off" placeholder="Message NOVA Intelligence…" maxlength="4000" aria-label="Message NOVA Intelligence"><button id="send" type="submit">Send</button></form>
+<div class="hint">Don't share passwords, private information, or API keys in chat.</div>
+</section>
+<section class="settings"><b>AI connection</b><p style="color:var(--muted);font-size:13px">Paste the URL of your deployed NOVA backend. This address is saved only in this browser.</p><input id="endpoint" type="url" placeholder="https://your-worker.example.workers.dev/chat"><button id="save" type="button">Save backend URL</button><div class="statusline" id="status">Backend not configured.</div></section>
+<div class="foot">NOVA OS 1.1 is a web-based OS simulation, not a bootable phone operating system.</div>
 </main>
-<nav class="dock"><button data-app="Phone">☎</button><button data-app="Orbit Browser">🌐</button><button data-app="Messages">💬</button><button data-app="Camera">📷</button></nav>
-<div class="scrim" id="scrim"></div>
-<section class="panel" id="panel"><div class="handle"></div><div class="paneltop"><b class="brand">NOVA ◈</b><button class="close" id="close">×</button></div><h1 id="panelTitle"></h1><p class="sub" id="panelSub"></p><div id="content"></div></section>
 <script>
-"use strict";
-const $=id=>document.getElementById(id);let battery=null;
-function clock(){const d=new Date(),t=d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hour12:false});$("clock").textContent=t;$("miniTime").textContent=t;$("date").textContent=d.toLocaleDateString([],{weekday:"long",month:"long",day:"numeric"});$("dayWidget").textContent=d.toLocaleDateString([],{weekday:"short",day:"numeric"})}
-clock();setInterval(clock,1000);
-async function initBattery(){if(!navigator.getBattery){batteryUnavailable();return}try{battery=await navigator.getBattery();const update=()=>{$("batteryStatus").textContent=Math.round(battery.level*100)+"%";$("batteryWidget").textContent=Math.round(battery.level*100)+"%";$("chargingDetail").textContent=battery.charging?"Charging":"Not charging"};update();battery.addEventListener("levelchange",update);battery.addEventListener("chargingchange",update)}catch{batteryUnavailable()}}
-function batteryUnavailable(){$("batteryStatus").textContent="—";$("batteryWidget").textContent="N/A";$("chargingDetail").textContent="Unavailable in this browser"}initBattery();
-function network(){const online=navigator.onLine,c=navigator.connection||navigator.mozConnection||navigator.webkitConnection,type=c&&(c.type||c.effectiveType);$("networkStatus").textContent=online?"●":"○";$("networkWidget").textContent=online?"Online":"Offline";$("networkDetail").textContent=online?(type?"Connection: "+type:"Connected · type hidden"):"No internet"}
-network();addEventListener("online",network);addEventListener("offline",network);const conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;if(conn&&conn.addEventListener)conn.addEventListener("change",network);
-function open(title,sub,fn){$("panelTitle").textContent=title;$("panelSub").textContent=sub;$("content").innerHTML="";fn($("content"));$("scrim").classList.add("show");$("panel").classList.add("show")}
-function close(){ $("panel").classList.remove("show");$("scrim").classList.remove("show")}
-$("close").onclick=close;$("scrim").onclick=close;
-function tile(c,title,desc){const d=document.createElement("div");d.className="tile";const b=document.createElement("b");b.textContent=title;const s=document.createElement("small");s.textContent=desc;d.append(b,s);c.append(d)}
-function btn(c,text,fn,primary){const b=document.createElement("button");b.className="action"+(primary?" primary":"");b.textContent=text;b.onclick=fn;c.append(b)}
-function quickSettings(){open("Quick settings","Device controls · Demo",c=>{const g=document.createElement("div");g.className="quickgrid";[["Internet","Network"],["Bluetooth","Demo toggle"],["Do Not Disturb","Demo toggle"],["Airplane mode","Demo toggle"]].forEach(([n,d])=>{const b=document.createElement("button");b.className="quick";b.innerHTML="";const strong=document.createElement("span");strong.textContent=n;const small=document.createElement("small");small.textContent=d;b.append(strong,small);b.onclick=()=>{b.classList.toggle("active");tile(c,n+" · Demo","This does not change Android settings.")};g.append(b)});c.append(g);tile(c,"Battery",battery?Math.round(battery.level*100)+"% · "+(battery.charging?"Charging":"Not charging"):"Not available");tile(c,"Connection",navigator.onLine?"Online · Wi-Fi name hidden by browser":"Offline");tile(c,"Note","Quick toggles are visual simulations, not Android system controls.")})}
-$("shade").onclick=quickSettings;$("refresh").onclick=()=>{clock();network();};
-function app(name){if(name==="Settings"){open("Settings","Personalize NOVA",c=>{tile(c,"Device","NOVA OS 1.0 · Browser-based simulation");tile(c,"Battery",battery?Math.round(battery.level*100)+"% · "+(battery.charging?"Charging":"Not charging"):"Not exposed by browser");tile(c,"Network",navigator.onLine?"Connected · Wi-Fi details unavailable":"Offline");const r=document.createElement("div");r.className="row";const l=document.createElement("span");l.textContent="Dark theme";const s=document.createElement("button");s.className="switch"+(document.body.classList.contains("dark")?" on":"");s.onclick=()=>{document.body.classList.toggle("dark");s.classList.toggle("on");localStorage.setItem("nova-dark",document.body.classList.contains("dark")?"1":"0")};r.append(l,s);c.append(r);tile(c,"Privacy","Browser permissions limit what NOVA can access.")})}
-else if(name==="Notes"){open("Notes","Auto-saved on this browser",c=>{const a=document.createElement("textarea");a.placeholder="Write a note…";a.value=localStorage.getItem("nova-note")||"";a.oninput=()=>localStorage.setItem("nova-note",a.value);c.append(a)})}
-else if(name==="Orbit Browser"){open("Orbit Browser","Open a website in a new tab",c=>{const i=document.createElement("input");i.placeholder="example.com";i.inputMode="url";c.append(i);btn(c,"Open website",()=>{let u=i.value.trim();if(!u)return;if(!/^https?:\/\//i.test(u))u="https://"+u;try{const x=new URL(u);if(["http:","https:"].includes(x.protocol))window.open(x.href,"_blank","noopener")}catch{tile(c,"Invalid address","Enter a valid website.")}},true)})}
-else if(name==="About NOVA"){open("About NOVA","Software information",c=>{tile(c,"NOVA OS 1.0","First major visual release.");tile(c,"Design","Material-inspired surfaces, rounded widgets, quick settings and adaptive theme.");tile(c,"Created by","ChatGPT · Project owner and publisher: you.");tile(c,"Technology","HTML, CSS and JavaScript.");tile(c,"Platform","Browser simulation, not a bootable Android OS.")})}
-else if(name==="Files"){open("Files","Demo file manager",c=>{tile(c,"Phone storage","Browser security prevents unrestricted access to device storage.");btn(c,"Choose a file",async()=>{if(!window.showOpenFilePicker){tile(c,"Unavailable","This browser does not support the file picker.");return}try{const [h]=await showOpenFilePicker();tile(c,h.name,"Selected with your permission.")}catch{}})})}
-else{open(name,"NOVA application",c=>tile(c,name==="Phone"?"Calling demo":name==="Camera"?"Camera demo":name==="Gallery"?"Photo library":name==="Messages"?"Messaging demo":name==="Music"?"Music library":"Coming soon",name==="Phone"?"This browser simulation cannot place calls.":name==="Camera"?"Camera is not enabled in this release.":name==="Messages"?"This app does not send SMS.":name==="Files"?"": "More features are planned for a future release."))}}
-document.querySelectorAll("[data-app]").forEach(b=>b.addEventListener("click",()=>app(b.dataset.app)));$("allApps").onclick=()=>{};document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});if(localStorage.getItem("nova-dark")==="1")document.body.classList.add("dark");console.log("NOVA OS 1.0 initialized");
+const $=id=>document.getElementById(id);
+function tick(){const d=new Date();$('clock').textContent=d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});$('date').textContent=d.toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'});}
+tick();setInterval(tick,1000);
+$('network').textContent=navigator.onLine?'Online':'Offline';
+window.addEventListener('online',()=>$('network').textContent='Online');
+window.addEventListener('offline',()=>$('network').textContent='Offline');
+if(navigator.getBattery){navigator.getBattery().then(b=>{const update=()=>$('battery').textContent='Battery '+Math.round(b.level*100)+'%'+(b.charging?' · Charging':'');update();b.addEventListener('levelchange',update);b.addEventListener('chargingchange',update)}).catch(()=>$('battery').textContent='Battery unavailable')}else $('battery').textContent='Battery unavailable';
+$('device').textContent=navigator.onLine?'Connected':'Offline';
+let endpoint=localStorage.getItem('nova_backend_url')||'';$('endpoint').value=endpoint;
+$('save').onclick=()=>{const v=$('endpoint').value.trim();try{const u=new URL(v);if(!['https:'].includes(u.protocol))throw Error();localStorage.setItem('nova_backend_url',v);endpoint=v;$('status').textContent='Backend URL saved. Ready to test.'}catch{$('status').textContent='Enter a valid HTTPS backend URL.'}};
+function add(text,who){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;$('chat').appendChild(el);$('chat').scrollTop=$('chat').scrollHeight;return el}
+let history=[];
+$('form').addEventListener('submit',async e=>{e.preventDefault();const prompt=$('prompt').value.trim();if(!prompt)return;if(!endpoint){add('The backend is not connected yet. Deploy the NOVA backend, then save its HTTPS /chat URL below.','bot');return}
+add(prompt,'user');$('prompt').value='';history.push({role:'user',content:prompt});const btn=$('send');btn.disabled=true;btn.textContent='…';const wait=add('Thinking…','bot');
+try{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-12)})});const data=await r.json();if(!r.ok)throw Error(data.error||'Request failed ('+r.status+')');const reply=data.reply||'No response was returned.';wait.textContent=reply;history.push({role:'assistant',content:reply})}catch(err){wait.textContent='I could not reach the AI backend: '+err.message+'. Check the backend URL and deployment.';history.pop()}finally{btn.disabled=false;btn.textContent='Send';$('chat').scrollTop=$('chat').scrollHeight}});
 </script>
-</body>
-</html>
+</body></html>
