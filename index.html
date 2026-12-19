@@ -3,178 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101522">
-<meta name="description" content="NOVA OS is a browser-based desktop experience built with HTML, CSS and JavaScript.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
-<title>NOVA OS</title>
+<meta name="theme-color" content="#e9e5f1">
+<title>NOVA OS 1.0</title>
 <style>
-:root{color-scheme:dark;--bg:#0c111d;--panel:#151e2e;--panel2:#1b273a;--line:#ffffff19;--text:#f4f7ff;--muted:#a7b2c7;--accent:#8ea9ff;--accent2:#b6a0ff;--good:#6ed6ad;--bad:#ff8585;--shadow:0 24px 80px #0008}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
-body{min-height:100dvh;overflow-x:hidden;background:radial-gradient(ellipse at 15% 0%,#26385c 0,transparent 42%),radial-gradient(ellipse at 100% 90%,#332754 0,transparent 38%),var(--bg)}
-button,input,textarea,select{font:inherit}button{color:inherit;cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.top{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid var(--line);background:#0b111bcc;backdrop-filter:blur(18px);position:sticky;top:0;z-index:4}
-.brand{font-weight:850;letter-spacing:3px}.brand span{color:var(--accent)}.topright{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:12px}.status{white-space:nowrap}
-.shell{max-width:1120px;margin:auto;padding:34px 24px 115px}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:24px 0 30px}.clock{font-size:clamp(58px,12vw,104px);font-weight:250;letter-spacing:-6px;line-height:1}.date{color:var(--muted);margin-top:10px}.welcome{padding:18px 20px;border:1px solid var(--line);background:#ffffff0b;border-radius:20px;max-width:330px;color:var(--muted);font-size:13px;line-height:1.6}.welcome b{display:block;color:var(--text);font-size:15px;margin-bottom:4px}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:30px 2px 15px}.sectionhead h2{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}.quiet{font-size:12px;color:var(--muted)}
-.apps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.app{min-height:116px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,#ffffff12,#ffffff05);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:.18s;box-shadow:0 10px 25px #0002}.app:hover{transform:translateY(-3px);background:#ffffff16}.glyph{width:49px;height:49px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#8ea9ff45,#b6a0ff22);font-size:23px}.app small{font-size:12px}
-.widgetrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}.widget{border:1px solid var(--line);border-radius:17px;padding:15px;background:#ffffff09;min-width:0}.widget b{display:block;font-size:13px;margin-bottom:6px}.widget span{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
-.dock{position:fixed;z-index:5;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:9px;padding:10px;border:1px solid #ffffff25;border-radius:23px;background:#111a2bd9;backdrop-filter:blur(22px);box-shadow:var(--shadow)}.dock button{width:47px;height:47px;border:1px solid var(--line);border-radius:15px;background:#ffffff12;font-size:20px}
-.overlay{position:fixed;inset:0;z-index:10;background:#0b111df5;backdrop-filter:blur(22px);display:none;overflow:auto;padding:calc(18px + env(safe-area-inset-top)) max(18px,calc((100vw - 850px)/2)) calc(28px + env(safe-area-inset-bottom))}.overlay.open{display:block}.windowhead{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px}.windowhead h1{font-size:25px;margin:0}.back,.btn{border:1px solid var(--line);border-radius:12px;background:#ffffff10;padding:10px 14px}.btn.primary{background:#718ce9;color:#081020;border-color:transparent;font-weight:700}.btn.danger{color:#ffaaaa}.content{padding-top:18px}.card{border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#ffffff0d,#ffffff06);padding:16px;margin:11px 0}.card h3{font-size:14px;margin:0 0 7px}.card p,.muted{color:var(--muted);font-size:13px;line-height:1.55;margin:4px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-input,textarea,select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:#0b1321;color:var(--text);margin:6px 0}textarea{min-height:170px;resize:vertical}label{font-size:12px;color:var(--muted)}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.item{padding:12px;border:1px solid var(--line);border-radius:13px;background:#ffffff08;margin:8px 0}.item strong{font-size:13px}.item p{margin:5px 0;color:var(--muted);font-size:12px}
-.notice{padding:12px 14px;border-radius:12px;background:#8ea9ff18;border:1px solid #8ea9ff35;color:#dce5ff;font-size:12px;line-height:1.5}.pill{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:var(--muted)}.meter{height:7px;border-radius:9px;background:#ffffff20;overflow:hidden;margin-top:10px}.meter i{display:block;height:100%;width:0;background:var(--good)}
-#toast{position:fixed;z-index:30;bottom:92px;left:50%;transform:translateX(-50%);background:#e9efff;color:#111827;padding:10px 15px;border-radius:12px;font-size:12px;box-shadow:var(--shadow);display:none;max-width:90vw}
-#lock{position:fixed;inset:0;z-index:25;display:none;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 15%,#415b91,#151c30 58%,#090d16);padding:25px}#lock.show{display:grid}.locktime{font-size:clamp(64px,16vw,110px);font-weight:200;letter-spacing:-5px}.lockdate{color:#d7e0f5;margin:8px 0 30px}
-@media(max-width:700px){.shell{padding:24px 15px 110px}.hero{display:block;margin-top:30px}.welcome{max-width:none;margin-top:22px}.apps{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.app{min-height:105px}.widgetrow{grid-template-columns:1fr}.top{padding:0 14px}.topright{gap:8px;font-size:10px}.status:nth-child(2){display:none}.grid2{grid-template-columns:1fr}.dock{gap:6px}.dock button{width:43px;height:43px}}
+:root{--bg:#e9e5f1;--surface:#f8f5fc;--surface2:#ded8e8;--ink:#211d29;--muted:#625d6b;--accent:#6750a4;--accent2:#d8c9ff;--line:#817b8930;--shadow:0 12px 35px #23193720}
+body.dark{--bg:#14121a;--surface:#211e28;--surface2:#302b38;--ink:#f0ebf7;--muted:#c3bbc9;--accent:#d0bcff;--accent2:#493d60;--line:#938a9b40}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Roboto,"Google Sans",system-ui,sans-serif;transition:.2s}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.status{height:38px;padding:10px 23px 0;display:flex;justify-content:space-between;font-size:12px;font-weight:650}
+.home{max-width:760px;margin:auto;padding:15px 22px 120px}
+.top{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 26px}.brand{font-weight:800;letter-spacing:2px}
+.round{width:42px;height:42px;border:0;border-radius:50%;background:var(--surface2);margin-left:7px}
+.clock{font-size:clamp(68px,16vw,100px);font-weight:350;letter-spacing:-5px;line-height:1}.date{color:var(--muted);margin:8px 0 0 4px}
+.weather{display:inline-flex;gap:12px;align-items:center;margin-top:24px;padding:12px 16px;background:var(--surface);border-radius:22px;box-shadow:var(--shadow)}
+.weather b{font-size:14px}.weather small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.head{display:flex;justify-content:space-between;align-items:center;margin:25px 2px 14px}.head h2{font-size:17px;margin:0}.link{border:0;background:none;color:var(--accent);font-weight:650}
+.widgets{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.widget{background:var(--surface);border-radius:24px;padding:17px;min-height:105px;box-shadow:var(--shadow)}
+.label{font-size:11px;color:var(--muted);font-weight:650}.value{font-size:25px;font-weight:650;margin-top:9px}.detail{font-size:11px;color:var(--muted);margin-top:4px}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:21px 8px;margin-top:18px}.app{border:0;background:none;padding:0;font-size:12px}
+.ico{width:57px;height:57px;margin:0 auto 8px;border-radius:19px;background:var(--surface);box-shadow:var(--shadow);display:grid;place-items:center;font-size:24px;border:1px solid var(--line)}
+.dock{position:fixed;bottom:calc(13px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92%,410px);display:flex;justify-content:space-around;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);backdrop-filter:blur(20px)}
+.dock button{width:49px;height:49px;border:0;border-radius:17px;background:var(--surface2);font-size:21px}
+.scrim{display:none;position:fixed;inset:0;background:#08061070;backdrop-filter:blur(5px);z-index:4}.scrim.show{display:block}
+.panel{position:fixed;z-index:5;bottom:0;left:0;right:0;max-height:90vh;overflow:auto;background:var(--surface);border-radius:30px 30px 0 0;padding:12px 21px calc(25px + env(safe-area-inset-bottom));transform:translateY(110%);transition:.28s;box-shadow:0 -15px 55px #0002}
+.panel.show{transform:translateY(0)}.handle{height:4px;width:34px;background:var(--muted);opacity:.5;border-radius:5px;margin:0 auto 20px}
+.paneltop{display:flex;justify-content:space-between;align-items:center}.close{border:0;border-radius:50%;width:38px;height:38px;background:var(--surface2);font-size:20px}
+.panel h1{font-size:25px;margin:20px 0 5px}.sub{font-size:13px;color:var(--muted);margin:0 0 18px}
+.tile{padding:15px;background:var(--surface2);border-radius:18px;margin:9px 0}.tile b{display:block;font-size:14px;margin-bottom:5px}.tile small{font-size:12px;color:var(--muted);line-height:1.5}
+.action{border:0;border-radius:30px;padding:11px 16px;background:var(--accent2);margin:5px;font-weight:650}.primary{background:var(--accent);color:white}
+input,textarea{width:100%;padding:14px;border:1px solid var(--muted);border-radius:15px;background:var(--bg);color:var(--ink)}textarea{min-height:140px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:14px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.switch{width:48px;height:28px;border:0;border-radius:20px;background:var(--surface2);padding:3px}.switch:after{content:"";display:block;width:22px;height:22px;background:var(--surface);border-radius:50%;transition:.2s}.switch.on{background:var(--accent)}.switch.on:after{transform:translateX(20px);background:white}
+.quickgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick{background:var(--surface2);border:0;border-radius:18px;padding:17px;text-align:left;font-weight:650}.quick.active{background:var(--accent);color:white}.quick small{display:block;font-size:11px;margin-top:5px;font-weight:400}
+@media(min-width:650px){.home{padding-top:25px}.apps{grid-template-columns:repeat(8,1fr)}.widgets{grid-template-columns:repeat(4,1fr)}.panel{left:50%;right:auto;bottom:20px;width:min(560px,92vw);border-radius:30px;max-height:85vh;transform:translate(-50%,110%)}.panel.show{transform:translate(-50%,0)}}
 </style>
 </head>
 <body>
-<header class="top"><div class="brand">NOVA <span>◆</span></div><div class="topright"><span id="netStatus" class="status">Network checking…</span><span id="batteryStatus" class="status">Battery unavailable</span><span id="topTime">--:--</span></div></header>
-<main class="shell" id="home">
-  <section class="hero"><div><div class="clock" id="clock">--:--</div><div class="date" id="date">Loading date…</div></div><div class="welcome"><b id="greeting">Welcome to NOVA</b><span>A focused workspace for your browser. Your notes and preferences stay in this browser unless you export them.</span></div></section>
-  <div class="sectionhead"><h2>Applications</h2><span class="quiet">NOVA OS 0.4</span></div>
-  <section class="apps" id="appGrid">
-    <button class="app" data-app="Orbit"><span class="glyph">◎</span><small>Orbit</small></button>
-    <button class="app" data-app="Gallery"><span class="glyph">▧</span><small>Gallery</small></button>
-    <button class="app" data-app="Messages"><span class="glyph">✉</span><small>Messages</small></button>
-    <button class="app" data-app="Music"><span class="glyph">♫</span><small>Music</small></button>
-    <button class="app" data-app="Notes"><span class="glyph">▤</span><small>Notes</small></button>
-    <button class="app" data-app="Files"><span class="glyph">▱</span><small>Files</small></button>
-    <button class="app" data-app="Settings"><span class="glyph">⚙</span><small>Settings</small></button>
-    <button class="app" data-app="App Store"><span class="glyph">▦</span><small>App Store</small></button>
-    <button class="app" data-app="Control Center"><span class="glyph">☷</span><small>Control</small></button>
-    <button class="app" data-app="Notifications"><span class="glyph">♧</span><small>Alerts</small></button>
-    <button class="app" data-app="Recent Apps"><span class="glyph">▣</span><small>Recent</small></button>
-    <button class="app" data-app="Phone"><span class="glyph">☎</span><small>Phone</small></button>
-    <button class="app" data-app="About"><span class="glyph">✦</span><small>About</small></button>
-  </section>
-  <section class="widgetrow"><div class="widget"><b>Device</b><span id="deviceWidget">Checking device status…</span></div><div class="widget"><b>Connection</b><span id="networkWidget">Checking connection…</span></div><div class="widget"><b>Storage</b><span id="storageWidget">Browser storage status</span></div></section>
+<header class="status"><span id="miniTime">--:--</span><span><span id="networkStatus">●</span>　◖))　<span id="batteryStatus">--%</span></span></header>
+<main class="home">
+ <div class="top"><b class="brand">NOVA ◈</b><div><button class="round" id="shade">☷</button><button class="round" data-app="Settings">⚙</button></div></div>
+ <section><div class="clock" id="clock">--:--</div><div class="date" id="date">Loading…</div><div class="weather"><span style="font-size:24px">☀</span><span><b>Welcome to NOVA</b><small>Your digital space is ready</small></span></div></section>
+ <div class="head"><h2>At a glance</h2><button class="link" id="refresh">Refresh</button></div>
+ <section class="widgets">
+  <div class="widget"><div class="label">BATTERY</div><div class="value" id="batteryWidget">—</div><div class="detail" id="chargingDetail">Checking device…</div></div>
+  <div class="widget"><div class="label">CONNECTION</div><div class="value" id="networkWidget">—</div><div class="detail" id="networkDetail">Checking network…</div></div>
+  <div class="widget"><div class="label">TODAY</div><div class="value" id="dayWidget">—</div><div class="detail">Your local date</div></div>
+  <div class="widget"><div class="label">SYSTEM</div><div class="value">1.0</div><div class="detail">First major release</div></div>
+ </section>
+ <div class="head"><h2>Apps</h2><button class="link" id="allApps">All apps</button></div>
+ <section class="apps">
+  <button class="app" data-app="Orbit Browser"><span class="ico">🌐</span>Browser</button>
+  <button class="app" data-app="Gallery"><span class="ico">🌄</span>Gallery</button>
+  <button class="app" data-app="Messages"><span class="ico">💬</span>Messages</button>
+  <button class="app" data-app="Music"><span class="ico">♫</span>Music</button>
+  <button class="app" data-app="Notes"><span class="ico">📝</span>Notes</button>
+  <button class="app" data-app="Files"><span class="ico">📁</span>Files</button>
+  <button class="app" data-app="Settings"><span class="ico">⚙</span>Settings</button>
+  <button class="app" data-app="About NOVA"><span class="ico">✦</span>About</button>
+ </section>
 </main>
-<nav class="dock" aria-label="Quick applications"><button data-app="Orbit" aria-label="Orbit">◎</button><button data-app="Notes" aria-label="Notes">▤</button><button data-app="Gallery" aria-label="Gallery">▧</button><button data-app="Settings" aria-label="Settings">⚙</button><button id="lockButton" aria-label="Lock screen">◐</button></nav>
-<section class="overlay" id="window" aria-modal="true" role="dialog" aria-labelledby="windowTitle"><div class="windowhead"><h1 id="windowTitle">Application</h1><div class="actions"><button class="back" id="homeButton">← Home</button><button class="back" id="closeButton" aria-label="Close">×</button></div></div><div class="content" id="appContent"></div></section>
-<section id="lock"><div><div class="locktime" id="lockClock">--:--</div><div class="lockdate" id="lockDate"></div><p class="muted">NOVA OS is locked</p><button class="btn primary" id="unlockButton">Unlock NOVA</button></div></section>
-<div id="toast" role="status" aria-live="polite"></div>
-<input id="filePicker" type="file" multiple hidden>
-<input id="imagePicker" type="file" accept="image/*" multiple hidden>
-<input id="audioPicker" type="file" accept="audio/*" multiple hidden>
+<nav class="dock"><button data-app="Phone">☎</button><button data-app="Orbit Browser">🌐</button><button data-app="Messages">💬</button><button data-app="Camera">📷</button></nav>
+<div class="scrim" id="scrim"></div>
+<section class="panel" id="panel"><div class="handle"></div><div class="paneltop"><b class="brand">NOVA ◈</b><button class="close" id="close">×</button></div><h1 id="panelTitle"></h1><p class="sub" id="panelSub"></p><div id="content"></div></section>
 <script>
 "use strict";
-(() => {
-  const $ = id => document.getElementById(id);
-  const state = {battery:null, recent:[], notifications:[], files:[], images:[], tracks:[], installed:new Set(["Orbit","Gallery","Messages","Music","Notes","Files","Settings","App Store","Control Center","Notifications","Recent Apps","Phone","About"]), current:"", audioUrl:null};
-  const safeText = value => String(value ?? "");
-  function toast(message){const el=$("toast");el.textContent=message;el.style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display="none",2300);}
-  function notify(title,message){state.notifications.unshift({title,message,time:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})});state.notifications=state.notifications.slice(0,30);}
-  function updateClock(){
-    const now=new Date(), time=now.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hour12:false}), date=now.toLocaleDateString([],{weekday:"long",month:"long",day:"numeric",year:"numeric"});
-    $("clock").textContent=time;$("topTime").textContent=time;$("date").textContent=date;$("lockClock").textContent=time;$("lockDate").textContent=date;
-    const h=now.getHours();$("greeting").textContent=h<12?"Good morning.":h<18?"Good afternoon.":"Good evening.";
-  }
-  updateClock();setInterval(updateClock,1000);
-  function updateNetwork(){
-    const online=navigator.onLine;
-    const conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
-    const detail=conn?.effectiveType||conn?.type||"";
-    const label=online?(detail?`Online · ${detail}`:"Online"):"Offline";
-    $("netStatus").textContent=label;$("networkWidget").textContent=online?"Internet connection detected. Wi-Fi name is not available to ordinary web pages.":"No network connection detected.";
-  }
-  addEventListener("online",updateNetwork);addEventListener("offline",updateNetwork);
-  const connection=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
-  connection?.addEventListener?.("change",updateNetwork);updateNetwork();
-  async function initBattery(){
-    if(!navigator.getBattery){$("batteryStatus").textContent="Battery API unavailable";$("deviceWidget").textContent="Battery details are not exposed by this browser.";return;}
-    try{
-      state.battery=await navigator.getBattery();
-      const paint=()=>{const b=state.battery,p=Math.round(b.level*100);$("batteryStatus").textContent=`Battery ${p}%${b.charging?" ⚡":""}`;$("deviceWidget").textContent=`Battery ${p}% · ${b.charging?"Charging":"Not charging"}`;};
-      paint();state.battery.addEventListener("levelchange",paint);state.battery.addEventListener("chargingchange",paint);
-    }catch{$("batteryStatus").textContent="Battery unavailable";$("deviceWidget").textContent="Battery details unavailable.";}
-  }
-  initBattery();
-  if(navigator.storage?.estimate){navigator.storage.estimate().then(x=>{$("storageWidget").textContent=x.quota?`Browser storage available · approx. ${Math.round(x.usage||0)} bytes used`:"Storage estimate unavailable";}).catch(()=>{$("storageWidget").textContent="Storage estimate unavailable";});}
-  else $("storageWidget").textContent="Storage estimate not supported";
-  function card(title,desc){const box=document.createElement("section");box.className="card";const h=document.createElement("h3");h.textContent=title;const p=document.createElement("p");p.textContent=desc;box.append(h,p);return box;}
-  function button(label,fn,kind="btn"){const b=document.createElement("button");b.className=kind;b.textContent=label;b.addEventListener("click",fn);return b;}
-  function field(placeholder,value=""){const x=document.createElement("input");x.placeholder=placeholder;x.value=value;return x;}
-  function openApp(name){
-    if(!state.installed.has(name)){toast("That application is not installed.");return;}
-    state.current=name;state.recent=[name,...state.recent.filter(x=>x!==name)].slice(0,8);
-    $("windowTitle").textContent=name;const root=$("appContent");root.replaceChildren();
-    const add=(title,desc)=>root.append(card(title,desc));
-    const actions=document.createElement("div");actions.className="actions";
-    const addAction=(label,fn,kind)=>actions.append(button(label,fn,kind));
-    if(name==="Notes"){
-      const note=document.createElement("textarea");note.placeholder="Write something…";note.value=localStorage.getItem("nova-note")||"";
-      note.addEventListener("input",()=>{try{localStorage.setItem("nova-note",note.value);}catch{toast("Browser storage is full or unavailable.");}});
-      root.append(note);add("Saved on this device","Notes are stored in this browser using local storage. They are not uploaded by NOVA.");
-      addAction("Clear note",()=>{if(confirm("Clear your saved note?")){note.value="";localStorage.removeItem("nova-note");toast("Note cleared.");}});root.append(actions);
-    }else if(name==="Orbit"){
-      const url=field("Enter a website address (example.com)");root.append(url);
-      addAction("Open in new tab",()=>{let value=url.value.trim();if(!value)return toast("Enter a website first.");if(!/^https?:\/\//i.test(value))value="https://"+value;try{const parsed=new URL(value);if(!["http:","https:"].includes(parsed.protocol))throw Error();window.open(parsed.href,"_blank","noopener,noreferrer");}catch{toast("That address is not valid.");}});
-      actions.append(button("Open NOVA project",()=>window.open("https://12rektorix.github.io/Nova-OS/","_blank","noopener,noreferrer")));root.append(actions);
-      add("Browser limits","Orbit opens the address you enter in a separate browser tab. It does not proxy pages or collect browsing history.");
-    }else if(name==="Gallery"){
-      add("Your gallery","Choose images from your device. Browser access is limited to files you select.");
-      addAction("Choose images",()=>$("imagePicker").click(),"btn primary");root.append(actions);
-      const list=document.createElement("div");list.className="grid2";root.append(list);
-      state.images.forEach(file=>{const wrap=document.createElement("div");wrap.className="item";const img=document.createElement("img");img.alt=file.name;img.style.cssText="width:100%;max-height:180px;object-fit:cover;border-radius:10px";img.src=URL.createObjectURL(file);const p=document.createElement("p");p.textContent=file.name;wrap.append(img,p);list.append(wrap);});
-      if(!state.images.length)add("No images selected","Choose images to preview them here for this session.");
-    }else if(name==="Files"){
-      add("Device files","Select files manually. A website cannot browse your entire phone storage without your action.");
-      addAction("Choose files",()=>$("filePicker").click(),"btn primary");root.append(actions);
-      state.files.forEach(file=>{const item=document.createElement("div");item.className="item";const b=document.createElement("strong");b.textContent=file.name;const p=document.createElement("p");p.textContent=`${Math.round(file.size/1024)} KB · ${file.type||"Unknown type"}`;item.append(b,p);root.append(item);});
-      if(!state.files.length)add("No files selected","Selected files will appear here until you close or refresh this page.");
-    }else if(name==="Music"){
-      add("Local music player","Choose audio files from your device. Playback stays in this browser session.");
-      addAction("Choose audio",()=>$("audioPicker").click(),"btn primary");root.append(actions);
-      if(state.tracks.length){state.tracks.forEach((file,i)=>{const b=button(file.name,()=>playTrack(file));b.className="item";b.style.width="100%";b.style.textAlign="left";root.append(b);});}
-      const player=document.createElement("audio");player.id="novaAudio";player.controls=true;player.style.width="100%";player.style.marginTop="14px";root.append(player);
-    }else if(name==="Messages"){
-      add("Messages demo","This is a local message pad, not SMS or internet messaging. Nothing is sent to anyone.");
-      const input=document.createElement("textarea");input.placeholder="Write a local message draft…";input.value=localStorage.getItem("nova-message-draft")||"";input.addEventListener("input",()=>localStorage.setItem("nova-message-draft",input.value));root.append(input);
-      addAction("Clear draft",()=>{input.value="";localStorage.removeItem("nova-message-draft");toast("Draft cleared.");});root.append(actions);
-    }else if(name==="Phone"){
-      add("Phone","NOVA cannot access call history or place calls silently. You can open your device dialer after entering a number.");
-      const number=field("Phone number");root.append(number);
-      addAction("Open device dialer",()=>{const n=number.value.trim();if(!/^[+0-9 ()-]{3,25}$/.test(n))return toast("Enter a valid phone number.");location.href="tel:"+n;},"btn primary");root.append(actions);
-    }else if(name==="Settings"){
-      add("System information",`NOVA OS 0.4 · ${navigator.onLine?"Online":"Offline"} · ${navigator.language}`);
-      add("Battery",state.battery?`${Math.round(state.battery.level*100)}% · ${state.battery.charging?"Charging":"Not charging"}`:"This browser does not expose battery information.");
-      add("Network","Online/offline status is available. Browsers do not provide the Wi-Fi network name or password.");
-      const theme=button("Switch accent color",()=>{const colors=["#8ea9ff","#75d6bd","#d5a0ff","#ffb47e"];const current=getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();const next=colors[(colors.indexOf(current)+1)%colors.length];document.documentElement.style.setProperty("--accent",next);localStorage.setItem("nova-accent",next);toast("Accent updated.");});actions.append(theme);
-      addAction("Lock NOVA",lock);addAction("Clear local NOVA data",()=>{if(confirm("Delete saved notes, message draft, and preferences from this browser?")){localStorage.removeItem("nova-note");localStorage.removeItem("nova-message-draft");localStorage.removeItem("nova-accent");toast("Local NOVA data cleared.");location.reload();}});root.append(actions);
-    }else if(name==="Control Center"){
-      add("Quick controls","These controls change NOVA's browser interface only; they do not toggle Android Wi-Fi, Bluetooth, or system settings.");
-      addAction("Lock screen",lock);addAction("Refresh status",()=>{updateNetwork();initBattery();toast("Status refreshed.");});addAction("Fullscreen",()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>toast("Fullscreen was blocked."));else document.exitFullscreen?.();});root.append(actions);
-    }else if(name==="Notifications"){
-      add("Notification center",state.notifications.length?`${state.notifications.length} recent NOVA notification(s).`:"No notifications yet.");
-      state.notifications.forEach(n=>{const el=card(n.title,n.message+" · "+n.time);root.append(el);});
-      if(state.notifications.length){addAction("Clear notifications",()=>{state.notifications=[];openApp("Notifications");});root.append(actions);}
-    }else if(name==="Recent Apps"){
-      add("Recent applications","Reopen an application you've used recently.");
-      state.recent.forEach(app=>{const b=button("Open "+app,()=>openApp(app));b.style.margin="5px";root.append(b);});
-      if(!state.recent.length)add("Nothing here yet","Open an application to see it in this list.");
-    }else if(name==="App Store"){
-      add("NOVA App Store","A small catalog of built-in NOVA modules. Install or remove optional modules; this does not install Android apps.");
-      ["Orbit","Gallery","Messages","Music","Notes","Files","Phone"].forEach(app=>{const line=document.createElement("div");line.className="item row";const info=document.createElement("strong");info.textContent=app;const installed=state.installed.has(app);line.append(info,button(installed?"Remove":"Install",()=>{if(installed){state.installed.delete(app);notify("App removed",app+" was removed from NOVA.");}else{state.installed.add(app);notify("App installed",app+" is ready.");}openApp("App Store");}));root.append(line);});
-    }else if(name==="About"){
-      add("NOVA OS 0.4","A browser-based operating-system-style interface created with HTML, CSS and JavaScript.");
-      add("Creator","Project by 12Rektorix.");
-      add("Privacy","No analytics, tracking pixels, remote scripts, or background data uploads are included in this release.");
-      add("Platform limits","This is not Android or a bootable operating system. Device access is limited by the browser. Wi-Fi credentials, unrestricted storage, SMS, and silent calls are not available to web pages.");
-    }
-    $("window").classList.add("open");$("window").scrollTop=0;
-  }
-  function closeApp(){$("window").classList.remove("open");}
-  function lock(){$("window").classList.remove("open");$("lock").classList.add("show");}
-  function playTrack(file){const audio=$("novaAudio");if(!audio)return;if(state.audioUrl)URL.revokeObjectURL(state.audioUrl);state.audioUrl=URL.createObjectURL(file);audio.src=state.audioUrl;audio.play().catch(()=>toast("Tap play to start audio."));}
-  document.addEventListener("click",e=>{const target=e.target.closest("[data-app]");if(target)openApp(target.dataset.app);});
-  $("homeButton").addEventListener("click",closeApp);$("closeButton").addEventListener("click",closeApp);$("lockButton").addEventListener("click",lock);$("unlockButton").addEventListener("click",()=>$("lock").classList.remove("show"));
-  document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeApp();$("lock").classList.remove("show");}});
-  $("filePicker").addEventListener("change",e=>{state.files=Array.from(e.target.files||[]);openApp("Files");});
-  $("imagePicker").addEventListener("change",e=>{state.images=Array.from(e.target.files||[]);openApp("Gallery");});
-  $("audioPicker").addEventListener("change",e=>{state.tracks=Array.from(e.target.files||[]);openApp("Music");});
-  const savedAccent=localStorage.getItem("nova-accent");if(savedAccent&&/^#[0-9a-f]{6}$/i.test(savedAccent))document.documentElement.style.setProperty("--accent",savedAccent);
-  notify("NOVA ready","NOVA OS 0.4 has started.");
-})();
+const $=id=>document.getElementById(id);let battery=null;
+function clock(){const d=new Date(),t=d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hour12:false});$("clock").textContent=t;$("miniTime").textContent=t;$("date").textContent=d.toLocaleDateString([],{weekday:"long",month:"long",day:"numeric"});$("dayWidget").textContent=d.toLocaleDateString([],{weekday:"short",day:"numeric"})}
+clock();setInterval(clock,1000);
+async function initBattery(){if(!navigator.getBattery){batteryUnavailable();return}try{battery=await navigator.getBattery();const update=()=>{$("batteryStatus").textContent=Math.round(battery.level*100)+"%";$("batteryWidget").textContent=Math.round(battery.level*100)+"%";$("chargingDetail").textContent=battery.charging?"Charging":"Not charging"};update();battery.addEventListener("levelchange",update);battery.addEventListener("chargingchange",update)}catch{batteryUnavailable()}}
+function batteryUnavailable(){$("batteryStatus").textContent="—";$("batteryWidget").textContent="N/A";$("chargingDetail").textContent="Unavailable in this browser"}initBattery();
+function network(){const online=navigator.onLine,c=navigator.connection||navigator.mozConnection||navigator.webkitConnection,type=c&&(c.type||c.effectiveType);$("networkStatus").textContent=online?"●":"○";$("networkWidget").textContent=online?"Online":"Offline";$("networkDetail").textContent=online?(type?"Connection: "+type:"Connected · type hidden"):"No internet"}
+network();addEventListener("online",network);addEventListener("offline",network);const conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;if(conn&&conn.addEventListener)conn.addEventListener("change",network);
+function open(title,sub,fn){$("panelTitle").textContent=title;$("panelSub").textContent=sub;$("content").innerHTML="";fn($("content"));$("scrim").classList.add("show");$("panel").classList.add("show")}
+function close(){ $("panel").classList.remove("show");$("scrim").classList.remove("show")}
+$("close").onclick=close;$("scrim").onclick=close;
+function tile(c,title,desc){const d=document.createElement("div");d.className="tile";const b=document.createElement("b");b.textContent=title;const s=document.createElement("small");s.textContent=desc;d.append(b,s);c.append(d)}
+function btn(c,text,fn,primary){const b=document.createElement("button");b.className="action"+(primary?" primary":"");b.textContent=text;b.onclick=fn;c.append(b)}
+function quickSettings(){open("Quick settings","Device controls · Demo",c=>{const g=document.createElement("div");g.className="quickgrid";[["Internet","Network"],["Bluetooth","Demo toggle"],["Do Not Disturb","Demo toggle"],["Airplane mode","Demo toggle"]].forEach(([n,d])=>{const b=document.createElement("button");b.className="quick";b.innerHTML="";const strong=document.createElement("span");strong.textContent=n;const small=document.createElement("small");small.textContent=d;b.append(strong,small);b.onclick=()=>{b.classList.toggle("active");tile(c,n+" · Demo","This does not change Android settings.")};g.append(b)});c.append(g);tile(c,"Battery",battery?Math.round(battery.level*100)+"% · "+(battery.charging?"Charging":"Not charging"):"Not available");tile(c,"Connection",navigator.onLine?"Online · Wi-Fi name hidden by browser":"Offline");tile(c,"Note","Quick toggles are visual simulations, not Android system controls.")})}
+$("shade").onclick=quickSettings;$("refresh").onclick=()=>{clock();network();};
+function app(name){if(name==="Settings"){open("Settings","Personalize NOVA",c=>{tile(c,"Device","NOVA OS 1.0 · Browser-based simulation");tile(c,"Battery",battery?Math.round(battery.level*100)+"% · "+(battery.charging?"Charging":"Not charging"):"Not exposed by browser");tile(c,"Network",navigator.onLine?"Connected · Wi-Fi details unavailable":"Offline");const r=document.createElement("div");r.className="row";const l=document.createElement("span");l.textContent="Dark theme";const s=document.createElement("button");s.className="switch"+(document.body.classList.contains("dark")?" on":"");s.onclick=()=>{document.body.classList.toggle("dark");s.classList.toggle("on");localStorage.setItem("nova-dark",document.body.classList.contains("dark")?"1":"0")};r.append(l,s);c.append(r);tile(c,"Privacy","Browser permissions limit what NOVA can access.")})}
+else if(name==="Notes"){open("Notes","Auto-saved on this browser",c=>{const a=document.createElement("textarea");a.placeholder="Write a note…";a.value=localStorage.getItem("nova-note")||"";a.oninput=()=>localStorage.setItem("nova-note",a.value);c.append(a)})}
+else if(name==="Orbit Browser"){open("Orbit Browser","Open a website in a new tab",c=>{const i=document.createElement("input");i.placeholder="example.com";i.inputMode="url";c.append(i);btn(c,"Open website",()=>{let u=i.value.trim();if(!u)return;if(!/^https?:\/\//i.test(u))u="https://"+u;try{const x=new URL(u);if(["http:","https:"].includes(x.protocol))window.open(x.href,"_blank","noopener")}catch{tile(c,"Invalid address","Enter a valid website.")}},true)})}
+else if(name==="About NOVA"){open("About NOVA","Software information",c=>{tile(c,"NOVA OS 1.0","First major visual release.");tile(c,"Design","Material-inspired surfaces, rounded widgets, quick settings and adaptive theme.");tile(c,"Created by","ChatGPT · Project owner and publisher: you.");tile(c,"Technology","HTML, CSS and JavaScript.");tile(c,"Platform","Browser simulation, not a bootable Android OS.")})}
+else if(name==="Files"){open("Files","Demo file manager",c=>{tile(c,"Phone storage","Browser security prevents unrestricted access to device storage.");btn(c,"Choose a file",async()=>{if(!window.showOpenFilePicker){tile(c,"Unavailable","This browser does not support the file picker.");return}try{const [h]=await showOpenFilePicker();tile(c,h.name,"Selected with your permission.")}catch{}})})}
+else{open(name,"NOVA application",c=>tile(c,name==="Phone"?"Calling demo":name==="Camera"?"Camera demo":name==="Gallery"?"Photo library":name==="Messages"?"Messaging demo":name==="Music"?"Music library":"Coming soon",name==="Phone"?"This browser simulation cannot place calls.":name==="Camera"?"Camera is not enabled in this release.":name==="Messages"?"This app does not send SMS.":name==="Files"?"": "More features are planned for a future release."))}}
+document.querySelectorAll("[data-app]").forEach(b=>b.addEventListener("click",()=>app(b.dataset.app)));$("allApps").onclick=()=>{};document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});if(localStorage.getItem("nova-dark")==="1")document.body.classList.add("dark");console.log("NOVA OS 1.0 initialized");
 </script>
 </body>
 </html>
