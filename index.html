@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070d1b">
 <meta name="description" content="NOVA OS is a browser-based desktop experience built with HTML, CSS and JavaScript.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src https://api.ipapi.is; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
 <title>NOVA OS — Horizon</title>
 <style>
 :root{color-scheme:dark;--bg:#0c111d;--panel:#151e2e;--panel2:#1b273a;--line:#ffffff19;--text:#f4f7ff;--muted:#a7b2c7;--accent:#8ea9ff;--accent2:#b6a0ff;--good:#6ed6ad;--bad:#ff8585;--shadow:0 24px 80px #0008}
@@ -62,6 +62,13 @@ body{background:radial-gradient(ellipse at 52% -18%,#244b82 0,transparent 42%),r
 @media(max-width:700px){.top{height:60px}.edition,.live-indicator{display:none}.shell{padding:30px 15px 125px}.hero{display:flex;flex-direction:column;gap:8px}.hero-time{padding:16px 2px}.clock{font-size:clamp(66px,19vw,95px);letter-spacing:-5px}.welcome{width:100%;max-width:none;min-height:185px;margin:0}.apps{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.app{min-height:108px}.feature-orbit{width:48px;height:48px}.nexus-feature{gap:13px;padding:15px}.feature-copy strong{font-size:20px}.feature-copy>span{max-width:180px}.feature-action{font-size:0}.feature-action b{font-size:19px}.widgetrow{grid-template-columns:1fr}.dock{gap:5px}.dock button{width:42px;height:42px}.topright{gap:8px}.status:nth-child(2){display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
+
+/* VPN / proxy status panel */
+.vpn-panel{display:flex;align-items:center;gap:17px;margin-top:14px;padding:19px 21px;border:1px solid #79baff35;border-radius:18px;background:linear-gradient(110deg,#142a46,#101b30 70%);box-shadow:inset 0 1px #ffffff0c,0 12px 32px #0002}
+.vpn-icon{width:43px;height:43px;flex:none;display:grid;place-items:center;border-radius:14px;background:#67b7ff18;border:1px solid #78c2ff3c;color:#9bd8ff;font-size:27px}
+.vpn-copy{flex:1;min-width:0}.vpn-kicker{font-size:8px;letter-spacing:1.8px;color:#82b9ed;font-weight:750}.vpn-copy h3{font-size:15px;margin:5px 0;color:#f1f7ff}.vpn-copy p{font-size:11px;color:#c3d4ec;margin:0 0 5px;line-height:1.55}.vpn-copy small{font-size:9px;color:#8299b9;line-height:1.5}.vpn-controls{display:flex;flex-direction:column;align-items:flex-end;gap:9px;flex:none}.vpn-state{font-size:9px;letter-spacing:.7px;color:#b9c9df}.vpn-controls button{border:1px solid #79baff66;border-radius:10px;padding:9px 13px;background:#3574b733;color:#d8efff;font-size:10px;font-weight:700}.vpn-controls button:hover{background:#438bd04d}.vpn-controls button:disabled{opacity:.55;cursor:wait}
+@media(max-width:650px){.vpn-panel{align-items:flex-start;flex-wrap:wrap;padding:15px}.vpn-copy{width:calc(100% - 65px)}.vpn-controls{width:100%;flex-direction:row;justify-content:space-between;align-items:center;margin-top:3px}}
+
 </style>
 </head>
 <body>
@@ -88,6 +95,11 @@ body{background:radial-gradient(ellipse at 52% -18%,#244b82 0,transparent 42%),r
     <button class="app" data-app="About"><span class="glyph">✦</span><small>About</small></button>
   </section>
   <div class="sectionhead system-head"><div><span class="section-overline">AT A GLANCE</span><h2>System overview</h2></div><span class="quiet">LIVE STATUS</span></div><section class="widgetrow"><div class="widget"><b>Device</b><span id="deviceWidget">Checking device status…</span></div><div class="widget"><b>Connection</b><span id="networkWidget">Checking connection…</span></div><div class="widget"><b>Storage</b><span id="storageWidget">Browser storage status</span></div></section>
+  <section class="vpn-panel" aria-labelledby="vpnPanelTitle">
+    <div class="vpn-icon" aria-hidden="true">⌁</div>
+    <div class="vpn-copy"><span class="vpn-kicker">NETWORK SECURITY</span><h3 id="vpnPanelTitle">VPN &amp; Proxy Check</h3><p id="vpnCheckStatus" role="status" aria-live="polite">Waiting to check this connection…</p><small id="vpnCheckMeta">Your public IP is checked by an external IP-intelligence service. NOVA does not save it.</small></div>
+    <div class="vpn-controls"><span id="vpnHeaderStatus" class="vpn-state">Not checked</span><button id="vpnCheckButton" type="button">Check connection</button></div>
+  </section>
 </main>
 <nav class="dock" aria-label="Quick applications"><button data-app="Nexus" aria-label="Nexus AI">✧</button><button data-app="Orbit" aria-label="Orbit">◎</button><button data-app="Notes" aria-label="Notes">▤</button><button data-app="Gallery" aria-label="Gallery">▧</button><button data-app="Settings" aria-label="Settings">⚙</button><button id="lockButton" aria-label="Lock screen">◐</button></nav>
 <section class="overlay" id="window" aria-modal="true" role="dialog" aria-labelledby="windowTitle"><div class="windowhead"><h1 id="windowTitle">Application</h1><div class="actions"><button class="back" id="homeButton">← Home</button><button class="back" id="closeButton" aria-label="Close">×</button></div></div><div class="content" id="appContent"></div></section>
@@ -117,6 +129,42 @@ body{background:radial-gradient(ellipse at 52% -18%,#244b82 0,transparent 42%),r
     const label=online?(detail?`Online · ${detail}`:"Online"):"Offline";
     $("netStatus").textContent=label;$("networkWidget").textContent=online?"Internet connection detected. Wi-Fi name is not available to ordinary web pages.":"No network connection detected.";
   }
+  let vpnCheckResult="Not checked";
+  async function checkVpnStatus(){
+    const status=$("vpnCheckStatus");
+    const checkButton=$("vpnCheckButton");
+    if(checkButton){checkButton.disabled=true;checkButton.textContent="Checking…";}
+    if(status)status.textContent="Checking public IP reputation…";
+    if($("vpnHeaderStatus"))$("vpnHeaderStatus").textContent="Checking…";
+    try{
+      const controller=new AbortController();
+      const timeout=setTimeout(()=>controller.abort(),9000);
+      const response=await fetch("https://api.ipapi.is/",{method:"GET",cache:"no-store",signal:controller.signal,headers:{Accept:"application/json"}});
+      clearTimeout(timeout);
+      if(!response.ok)throw new Error("The IP check service is unavailable.");
+      const data=await response.json();
+      const flagged=Boolean(data.is_vpn||data.is_proxy||data.is_tor);
+      const confidence=data.company?.type||data.asn?.type||"";
+      vpnCheckResult=flagged?"Potential VPN/proxy detected":"No VPN/proxy signal detected";
+      const detail=flagged
+        ?"This IP is flagged by the lookup service as a VPN, proxy, or Tor exit. Detection can be wrong."
+        :"The lookup service did not flag this IP as a VPN or proxy. This is not a guarantee.";
+      if(status)status.textContent=vpnCheckResult+" · "+detail;
+      if($("vpnCheckMeta"))$("vpnCheckMeta").textContent="Checked just now"+(confidence?" · Network type: "+confidence:"");
+      if($("vpnHeaderStatus"))$("vpnHeaderStatus").textContent=flagged?"VPN signal detected":"No VPN signal";
+      notify("Network check complete",vpnCheckResult+". Results may be inaccurate.");
+    }catch(error){
+      vpnCheckResult="Unable to verify";
+      if(status)status.textContent="Unable to verify this connection. Check your internet connection and try again.";
+      if($("vpnCheckMeta"))$("vpnCheckMeta").textContent="No result was saved.";
+      if($("vpnHeaderStatus"))$("vpnHeaderStatus").textContent="VPN check unavailable";
+    }finally{
+      if(checkButton){checkButton.disabled=false;checkButton.textContent="Check again";}
+    }
+  }
+  $("vpnCheckButton")?.addEventListener("click",checkVpnStatus);
+  // Run an initial check when the page opens; visitors can repeat it manually.
+  if(navigator.onLine)checkVpnStatus();
   addEventListener("online",updateNetwork);addEventListener("offline",updateNetwork);
   const connection=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
   connection?.addEventListener?.("change",updateNetwork);updateNetwork();
@@ -246,9 +294,14 @@ body{background:radial-gradient(ellipse at 52% -18%,#244b82 0,transparent 42%),r
       const number=field("Phone number");root.append(number);
       addAction("Open device dialer",()=>{const n=number.value.trim();if(!/^[+0-9 ()-]{3,25}$/.test(n))return toast("Enter a valid phone number.");location.href="tel:"+n;},"btn primary");root.append(actions);
     }else if(name==="Settings"){
-      add("System information",`NOVA OS 0.5 · Nexus AI interface · ${navigator.onLine?"Online":"Offline"} · ${navigator.language}`);
+      add("System information",`NOVA OS Horizon 0.6 · Nexus AI interface · ${navigator.onLine?"Online":"Offline"} · ${navigator.language}`);
       add("Battery",state.battery?`${Math.round(state.battery.level*100)}% · ${state.battery.charging?"Charging":"Not charging"}`:"This browser does not expose battery information.");
       add("Network","Online/offline status is available. Browsers do not provide the Wi-Fi network name or password.");
+      const vpnCard=card("VPN / proxy check","Optional IP reputation lookup. If you run it, your public IP address is sent to ipapi.is to check its VPN/proxy indicators. NOVA does not store the result.");
+      const vpnStatus=document.createElement("p");vpnStatus.id="vpnCheckStatus";vpnStatus.textContent="Not checked. No IP lookup has been made.";
+      const vpnMeta=document.createElement("small");vpnMeta.id="vpnCheckMeta";vpnMeta.textContent="Runs only when you press the button.";
+      const vpnButton=button("Check this connection",checkVpnStatus,"btn primary");
+      vpnCard.append(vpnStatus,vpnMeta,vpnButton);root.append(vpnCard);
       const theme=button("Switch accent color",()=>{const colors=["#8ea9ff","#75d6bd","#d5a0ff","#ffb47e"];const current=getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();const next=colors[(colors.indexOf(current)+1)%colors.length];document.documentElement.style.setProperty("--accent",next);localStorage.setItem("nova-accent",next);toast("Accent updated.");});actions.append(theme);
       addAction("Lock NOVA",lock);addAction("Clear local NOVA data",()=>{if(confirm("Delete saved notes, message draft, and preferences from this browser?")){localStorage.removeItem("nova-note");localStorage.removeItem("nova-message-draft");localStorage.removeItem("nova-accent");toast("Local NOVA data cleared.");location.reload();}});root.append(actions);
     }else if(name==="Control Center"){
@@ -269,7 +322,7 @@ body{background:radial-gradient(ellipse at 52% -18%,#244b82 0,transparent 42%),r
       add("NOVA OS HORIZON 0.6","A browser-based operating-system-style interface created with HTML, CSS and JavaScript. Nexus is the new adaptive AI interface.");
       add("Nexus status","Nexus includes an offline JavaScript command engine and adaptive interface. It makes no network requests. Open-ended AI reasoning is not included; that requires a compatible model and inference runtime stored on this device.");
       add("Creator","Project by 12Rektorix.");
-      add("Privacy","No analytics, tracking pixels, remote scripts, or background data uploads are included in this release.");
+      add("Privacy","NOVA has no backend. The optional VPN check contacts ipapi.is only after you press its button; that service receives your public IP address. NOVA does not store the check result.");
       add("Platform limits","This is not Android or a bootable operating system. Device access is limited by the browser. Wi-Fi credentials, unrestricted storage, SMS, and silent calls are not available to web pages.");
     }
     $("window").classList.add("open");$("window").scrollTop=0;
